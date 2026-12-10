@@ -38,7 +38,12 @@
             margin-bottom: 0;
         }
 
+        .intro-description {
+            font-size: 1.25rem;
+        }
+
         .card-soft {
+            padding: 1.5rem;
             border: 1px solid #dfe6f1;
             border-radius: 1rem;
             box-shadow: 0 6px 20px rgba(24, 43, 79, 0.055);
@@ -64,6 +69,21 @@
             font-weight: 600;
         }
 
+        .skill-icon {
+            display: grid;
+            justify-items: center;
+            gap: 0.35rem;
+            min-width: 5.5rem;
+            color: var(--bs-secondary-color);
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        .skill-icon img {
+            display: block;
+            object-fit: contain;
+        }
+
         .profile-img {
             width: clamp(9rem, 20vw, 13rem);
             aspect-ratio: 1;
@@ -78,6 +98,10 @@
             font-weight: 600;
         }
 
+        .experience-date {
+            white-space: nowrap;
+        }
+
         .contact a {
             overflow-wrap: anywhere;
             text-underline-offset: 0.18em;
@@ -90,6 +114,77 @@
 
             .intro .profile-img {
                 width: min(72vw, 17rem);
+            }
+
+            .skills-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1rem 0.5rem;
+            }
+
+            .skill-icon {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .skill-icon img {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+        @media (max-width: 420px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 320px) {
+            .portfolio {
+                --bs-gutter-x: 1rem;
+                overflow-wrap: anywhere;
+            }
+
+            .portfolio .row {
+                --bs-gutter-x: 1rem;
+            }
+
+            .intro {
+                row-gap: 0.75rem;
+            }
+
+            .intro h1 {
+                font-size: clamp(1.4rem, 10vw, 2rem);
+            }
+
+            .intro .role, .intro .intro-description {
+                font-size: 0.9rem;
+            }
+
+            .intro .profile-img {
+                width: min(65vw, 8rem);
+                border-width: 3px;
+            }
+
+            .card-soft {
+                padding: clamp(0.5rem, 5vw, 1rem);
+            }
+
+            .card-soft ul {
+                padding-left: 1rem;
+            }
+
+            .experience-date, .portfolio .badge {
+                white-space: normal;
+            }
+
+            .contact .btn {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 200px) {
+            .skills-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
     </style>
@@ -109,7 +204,7 @@
                 <p class="role mb-3">
                     Full-Stack Developer · Focused on Functionality
                 </p>
-                <p class="fs-5 text-muted">
+                <p class="intro-description text-muted">
                     I build web applications that support real-world workflows,
                     with reliable system logic and interfaces that make tasks easy to complete.
                 </p>
@@ -117,12 +212,12 @@
         </div>
 
         <!-- AI Tools -->
-        <div class="card card-soft p-4 mb-5">
+        <div class="card card-soft mb-5">
             <h4 class="fw-semibold mb-3">
                 <i class="bi bi-cpu-fill me-2"></i>AI Tools & Workflow
             </h4>
             <p class="text-muted mb-3">
-                I integrate AI tools such as Codex, Claude, and Gemini into my
+                I integrate AI tools such as Codex, Claude, Gemini, and Ollama into my
                 development workflow to accelerate prototyping, improve code quality,
                 and validate system logic. All final architecture and implementations
                 are reviewed and controlled by me.
@@ -131,64 +226,121 @@
                 <span class="badge">Codex</span>
                 <span class="badge">Claude</span>
                 <span class="badge">Gemini</span>
+                <span class="badge">Ollama</span>
             </div>
         </div>
 
         <!-- Work Experience -->
-        <div class="card card-soft p-4 mb-5">
+        <div class="card card-soft mb-5">
             <h4 class="fw-semibold mb-4">
                 <i class="bi bi-briefcase me-2"></i>Work Experience
             </h4>
 
             <div class="mb-4">
-                <div class="d-flex flex-wrap align-items-baseline column-gap-2 mb-1">
+                <div class="d-flex flex-wrap align-items-baseline column-gap-2 mb-2">
                     <h6 class="fw-semibold mb-0">Freelance Web Developer</h6>
-                    <span class="text-muted small text-nowrap">2026 – Present</span>
+                    <span class="experience-date text-muted small">2026 – Present</span>
                 </div>
-                <div class="text-muted small mb-2">Self-Employed</div>
                 <ul class="text-muted mb-0">
                     <li>Designed and developed custom web applications using PHP, Laravel, and Bootstrap.</li>
                     <li>Built application-focused UI dashboards for clients in healthcare and e-commerce.</li>
                     <li>Integrated AI-assisted workflows to improve development speed and reliability.</li>
                 </ul>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <span class="badge">PHP</span>
+                    <span class="badge">Python</span>
+                    <span class="badge">Next.js</span>
+                    <span class="badge">PostgreSQL</span>
+                    <span class="badge">MySQL</span>
+                </div>
             </div>
 
             <div class="mb-4">
                 <div class="d-flex flex-wrap align-items-baseline column-gap-2 mb-2">
                     <h6 class="fw-semibold mb-0">Wistron Infocomm Philippines</h6>
-                    <span class="text-muted small text-nowrap">2024 – 2025</span>
+                    <span class="experience-date text-muted small">2024 – 2025</span>
                 </div>
                 <ul class="text-muted mb-0">
                     <li>Automated Daily Time Records (DTR) with Python and MySQL, using dlib and the face_recognition library.</li>
-                    <li>Identified components as Good (pass) or NG (fail) using Python and YOLO.</li>
+                    <li>Used Python and YOLO to inspect components and classify them as Good (pass) or NG (fail).</li>
                 </ul>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <span class="badge">Python</span>
+                    <span class="badge">PHP</span>
+                    <span class="badge">SQL Server</span>
+                </div>
             </div>
 
             <div>
                 <div class="d-flex flex-wrap align-items-baseline column-gap-2 mb-1">
                     <h6 class="fw-semibold mb-0">Capstone/Thesis Project</h6>
-                    <span class="text-muted small text-nowrap">2022</span>
+                    <span class="experience-date text-muted small">2022</span>
                 </div>
-                <div class="text-muted small mb-2">Class Scheduling System</div>
                 <ul class="text-muted mb-0">
-                    <li>Proposed a web-based system for a client to create and manage class schedules.</li>
+                    <li class="mb-2">
+                        Class Scheduling System
+                        <div class="small">Proposed a web-based system for a client to create and manage class schedules.</div>
+                    </li>
+                    <li>
+                        Ecommerce Website
+                        <div class="small">An online store for browsing and buying shoes.</div>
+                    </li>
                 </ul>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <span class="badge">PHP</span>
+                    <span class="badge">MySQL</span>
+                    <span class="badge">JavaScript</span>
+                </div>
             </div>
+
         </div>
 
         <!-- Technical Skills -->
-        <div class="card card-soft p-4 mb-5">
+        <div class="card card-soft mb-5">
             <h4 class="fw-semibold mb-3">
                 <i class="bi bi-tools me-2"></i>Technical Skills
             </h4>
-            <div class="d-flex flex-wrap gap-2">
-                <span class="badge">PHP</span>
-                <span class="badge">Laravel</span>
-                <span class="badge">Bootstrap</span>
-                <span class="badge">JavaScript</span>
-                <span class="badge">SQL Server</span>
-                <span class="badge">Python</span>
-                <span class="badge">YOLO / AI</span>
+            <div class="skills-grid d-md-flex flex-wrap gap-md-3">
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" width="75" height="75" alt="">
+                    PHP
+                </span>
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" width="75" height="75" alt="">
+                    Python
+                </span>
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" width="75" height="75" alt="">
+                    JavaScript
+                </span>
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" width="75" height="75" alt="">
+                    HTML
+                </span>
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" width="75" height="75" alt="">
+                    CSS
+                </span>
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" width="75" height="75" alt="">
+                    Next.js
+                </span>
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bootstrap/bootstrap-original.svg" width="75" height="75" alt="">
+                    Bootstrap
+                </span>
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="75" height="75" alt="">
+                    MySQL
+                </span>
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" width="75" height="75" alt="">
+                    PostgreSQL
+                </span>
+                <span class="skill-icon">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" width="75" height="75" alt="">
+                    SQL Server
+                </span>
             </div>
         </div>
 
@@ -199,7 +351,7 @@
 
         <div class="row g-4 mb-5">
             <div class="col-md-4">
-                <div class="card card-soft p-4 h-100">
+                <div class="card card-soft h-100">
                     <h5 class="fw-semibold">
                         <i class="bi bi-person-bounding-box text-primary me-2" aria-hidden="true"></i>
                         Face Recognition
@@ -212,20 +364,19 @@
         </div>
 
         <!-- Contact -->
-        <div class="card card-soft contact p-4">
+        <div class="card card-soft contact">
             <h4 class="fw-semibold mb-3">
                 <i class="bi bi-envelope me-2"></i>Contact
             </h4>
             <p class="text-muted mb-2">
                 Open to freelance, contract, or full-time opportunities.
             </p>
-            <p class="mb-1">
-                <i class="bi bi-envelope-fill me-2"></i> christopher dente
-            </p>
-            <p class="mb-0">
-                <i class="bi bi-github me-2"></i> <a
-                    href="https://christopherdente.github.io/portfolio/">https://christopherdente.github.io/portfolio/</a>
-            </p>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <a class="btn btn-primary" href="https://christopherdev.online/">
+                    <i class="bi bi-globe me-2" aria-hidden="true"></i>Christopherdev.Online
+                </a>
+                <a href="https://christopherdente.github.io/portfolio/">GitHub Pages portfolio</a>
+            </div>
         </div>
 
     </div>
