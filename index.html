@@ -13,45 +13,106 @@
 
     <style>
         body {
-            background-color: #f4f6f9;
+            background: linear-gradient(180deg, #eef4ff 0, #f8f9fc 30rem);
+            color: #192437;
+        }
+
+        .portfolio {
+            max-width: 1120px;
+        }
+
+        .intro h1 {
+            font-size: clamp(2.35rem, 5vw, 3.75rem);
+            letter-spacing: -0.045em;
+            line-height: 1.08;
+        }
+
+        .intro .role {
+            color: var(--bs-primary);
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .intro p {
+            max-width: 40rem;
+            margin-bottom: 0;
         }
 
         .card-soft {
-            border: none;
-            border-radius: 14px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #dfe6f1;
+            border-radius: 1rem;
+            box-shadow: 0 6px 20px rgba(24, 43, 79, 0.055);
         }
 
-        .muted-label {
-            font-size: 0.85rem;
-            color: #6c757d;
+        .card-soft h4 .bi, .section-heading .bi {
+            color: var(--bs-primary);
         }
 
-        /* Optional: limit image size on large screens */
+        .card-soft p, .card-soft ul {
+            line-height: 1.65;
+        }
+
+        .card-soft ul {
+            padding-left: 1.2rem;
+        }
+
+        .portfolio .badge {
+            padding: 0.5rem 0.75rem;
+            border-radius: 50rem;
+            background-color: var(--bs-primary-bg-subtle);
+            color: var(--bs-primary-text-emphasis);
+            font-weight: 600;
+        }
+
         .profile-img {
-            max-width: 140px;
+            width: clamp(9rem, 20vw, 13rem);
+            aspect-ratio: 1;
+            object-fit: cover;
+            border: 5px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 10px 28px rgba(24, 43, 79, 0.16);
+        }
+
+        .portfolio .btn {
+            border-radius: 0.65rem;
+            font-weight: 600;
+        }
+
+        .contact a {
+            overflow-wrap: anywhere;
+            text-underline-offset: 0.18em;
+        }
+
+        @media (max-width: 767.98px) {
+            .intro {
+                row-gap: 1.5rem;
+            }
+
+            .intro .profile-img {
+                width: min(72vw, 17rem);
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container py-5">
+    <div class="container portfolio py-4 py-md-5">
 
         <!-- Intro -->
-        <div class="row mb-5 align-items-center">
+        <div class="row intro mb-4 mb-md-5 align-items-center">
+            <div class="col-md-4 text-center">
+                <img src="images/tope.jpg" class="profile-img img-fluid" alt="Christopher Dente">
+            </div>
             <div class="col-md-8">
                 <h1 class="fw-bold mb-2">Christopher Dente</h1>
-                <h5 class="text-muted mb-3">
-                    Full-Stack Developer · Application-Focused UI
-                </h5>
-                <p class="fs-5 text-muted">
-                    I design and build scalable web applications with clean UI,
-                    structured architecture, and real-world system logic.
+                <p class="role mb-3">
+                    Full-Stack Developer · Focused on Functionality
                 </p>
-            </div>
-            <div class="col-md-4 text-center">
-                <img src="images/tope.jpg" class="rounded-circle shadow img-fluid" alt="Profile">
+                <p class="fs-5 text-muted">
+                    I build web applications that support real-world workflows,
+                    with reliable system logic and interfaces that make tasks easy to complete.
+                </p>
             </div>
         </div>
 
@@ -61,15 +122,15 @@
                 <i class="bi bi-cpu-fill me-2"></i>AI Tools & Workflow
             </h4>
             <p class="text-muted mb-3">
-                I integrate AI tools such as ChatGPT, Claude, and Gemini into my
+                I integrate AI tools such as Codex, Claude, and Gemini into my
                 development workflow to accelerate prototyping, improve code quality,
                 and validate system logic. All final architecture and implementations
                 are reviewed and controlled by me.
             </p>
             <div class="d-flex flex-wrap gap-2">
-                <span class="badge bg-dark">ChatGPT</span>
-                <span class="badge bg-secondary">Claude</span>
-                <span class="badge bg-primary">Gemini</span>
+                <span class="badge">Codex</span>
+                <span class="badge">Claude</span>
+                <span class="badge">Gemini</span>
             </div>
         </div>
 
@@ -80,10 +141,11 @@
             </h4>
 
             <div class="mb-4">
-                <h6 class="fw-semibold mb-1">Freelance Web Developer</h6>
-                <div class="text-muted small mb-2">
-                    Self-Employed · 2023 – Present
+                <div class="d-flex flex-wrap align-items-baseline column-gap-2 mb-1">
+                    <h6 class="fw-semibold mb-0">Freelance Web Developer</h6>
+                    <span class="text-muted small text-nowrap">2026 – Present</span>
                 </div>
+                <div class="text-muted small mb-2">Self-Employed</div>
                 <ul class="text-muted mb-0">
                     <li>Designed and developed custom web applications using PHP, Laravel, and Bootstrap.</li>
                     <li>Built application-focused UI dashboards for clients in healthcare and e-commerce.</li>
@@ -91,15 +153,25 @@
                 </ul>
             </div>
 
-            <div>
-                <h6 class="fw-semibold mb-1">IT / Web Development Projects</h6>
-                <div class="text-muted small mb-2">
-                    Contract & Personal Projects · 2022 – Present
+            <div class="mb-4">
+                <div class="d-flex flex-wrap align-items-baseline column-gap-2 mb-2">
+                    <h6 class="fw-semibold mb-0">Wistron Infocomm Philippines</h6>
+                    <span class="text-muted small text-nowrap">2024 – 2025</span>
                 </div>
                 <ul class="text-muted mb-0">
-                    <li>Developed hospital appointment systems and admin dashboards.</li>
-                    <li>Created AI-powered image detection interfaces using Python and YOLO.</li>
-                    <li>Maintained SQL Server databases and role-based authentication systems.</li>
+                    <li>Automated Daily Time Records (DTR) with Python and MySQL, using dlib and the face_recognition library.</li>
+                    <li>Identified components as Good (pass) or NG (fail) using Python and YOLO.</li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="d-flex flex-wrap align-items-baseline column-gap-2 mb-1">
+                    <h6 class="fw-semibold mb-0">Capstone/Thesis Project</h6>
+                    <span class="text-muted small text-nowrap">2022</span>
+                </div>
+                <div class="text-muted small mb-2">Class Scheduling System</div>
+                <ul class="text-muted mb-0">
+                    <li>Proposed a web-based system for a client to create and manage class schedules.</li>
                 </ul>
             </div>
         </div>
@@ -110,75 +182,37 @@
                 <i class="bi bi-tools me-2"></i>Technical Skills
             </h4>
             <div class="d-flex flex-wrap gap-2">
-                <span class="badge bg-primary">PHP</span>
-                <span class="badge bg-dark">Laravel</span>
-                <span class="badge bg-success">Bootstrap</span>
-                <span class="badge bg-secondary">JavaScript</span>
-                <span class="badge bg-danger">SQL Server</span>
-                <span class="badge bg-warning text-dark">Python</span>
-                <span class="badge bg-info text-dark">YOLO / AI</span>
+                <span class="badge">PHP</span>
+                <span class="badge">Laravel</span>
+                <span class="badge">Bootstrap</span>
+                <span class="badge">JavaScript</span>
+                <span class="badge">SQL Server</span>
+                <span class="badge">Python</span>
+                <span class="badge">YOLO / AI</span>
             </div>
         </div>
 
-        <!-- Applications -->
-        <h4 class="fw-semibold mb-4">
-            <i class="bi bi-window-stack me-2"></i>Applications
+        <!-- Projects -->
+        <h4 class="section-heading fw-semibold mb-4">
+            <i class="bi bi-window-stack me-2"></i>Projects
         </h4>
 
         <div class="row g-4 mb-5">
-
             <div class="col-md-4">
                 <div class="card card-soft p-4 h-100">
                     <h5 class="fw-semibold">
-                        <i class="bi bi-hospital text-primary me-2"></i>
-                        Hospital Management UI
+                        <i class="bi bi-person-bounding-box text-primary me-2" aria-hidden="true"></i>
+                        Face Recognition
                     </h5>
-                    <p class="text-muted small">
-                        Appointment scheduling, doctor dashboards,
-                        patient records, and role-based access control.
+                    <p class="text-muted small mb-0">
+                        A computer vision project focused on recognizing faces.
                     </p>
-                    <a href="#" class="btn btn-outline-primary w-100">
-                        View Application
-                    </a>
                 </div>
             </div>
-
-            <div class="col-md-4">
-                <div class="card card-soft p-4 h-100">
-                    <h5 class="fw-semibold">
-                        <i class="bi bi-cart-check text-success me-2"></i>
-                        E-commerce Platform UI
-                    </h5>
-                    <p class="text-muted small">
-                        Product catalog, cart management,
-                        checkout flow, and admin controls.
-                    </p>
-                    <a href="#" class="btn btn-outline-success w-100">
-                        View Application
-                    </a>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card card-soft p-4 h-100">
-                    <h5 class="fw-semibold">
-                        <i class="bi bi-cpu text-danger me-2"></i>
-                        AI Object Detection UI
-                    </h5>
-                    <p class="text-muted small">
-                        Image upload, object detection visualization,
-                        confidence scoring, and exportable results.
-                    </p>
-                    <a href="#" class="btn btn-outline-danger w-100">
-                        View Application
-                    </a>
-                </div>
-            </div>
-
         </div>
 
         <!-- Contact -->
-        <div class="card card-soft p-4">
+        <div class="card card-soft contact p-4">
             <h4 class="fw-semibold mb-3">
                 <i class="bi bi-envelope me-2"></i>Contact
             </h4>
